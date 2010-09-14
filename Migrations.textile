@@ -36,7 +36,7 @@ end
 
 <p> To send a migration to a group of shards: </p>
 <pre>
-# This will send the migration to the all shards inside the "country_shards" group
+# This will send the migration to the all shards inside "country_shards" group
 class CreateUsersOnShardsOfAGroup < ActiveRecord::Migration
   using_group(:country_shards)
 
@@ -52,7 +52,7 @@ end
 
 <p> To send a migration to a multiple groups of shards: </p>
 <pre>
-# This will send the migration to the all shards inside the "country_shards" 
+# This will send the migration to all shards inside "country_shards" 
 # and "history_shards" groups
 class CreateUsersOnMultiplesGroups < ActiveRecord::Migration
   using_group(:country_shards, :history_shards)

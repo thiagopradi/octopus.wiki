@@ -18,6 +18,26 @@ class CreateUsersOnCanada < ActiveRecord::Migration
 end
 </pre>
 
+<p> Octopus allows you to use nested blocks inside migrations. This means that the following code works: </p>
+<pre>
+class CreateUsersUsingBlockAndUsing < ActiveRecord::Migration
+  using(:brazil)
+
+  def self.up
+    using(:canada) do
+      User.create!(:name => "Canada")
+    end
+
+    User.create!(:name => "Brazil")
+  end
+
+  def self.down
+    User.delete_all()
+  end
+end
+</pre>
+<p> This code will create a user named Canada in the canada shard, and a user named Brazil in the brazil shard.
+
 <p> To send a migration to multiple shards: </p>
 <pre>
 # This will send the migration to the shards named "canada" and "brazil"

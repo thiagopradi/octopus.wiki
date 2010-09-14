@@ -1,5 +1,5 @@
 <h1> Migrations </h1>
-<p> Octopus allow you to send migrations to specific shards. If you don't specify what shard to send the migration, Octopus will send the migration to master database specified in database.yml. </p>
+<p> Octopus allow you to send migrations to specific shards. If you don't specify what shard to send the migration or Octopus isn't configured to run in that enviroment, Octopus will send the migration to master database specified in database.yml. </p> 
 
 <h2> Code Examples: </h2>
 <p> To send a migration to specific shard: </p>

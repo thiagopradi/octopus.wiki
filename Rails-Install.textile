@@ -1,0 +1,9 @@
+To Use octopus inside rails:
+
+Install  the octopus gem:
+<pre> sudo gem install octopus </pre>
+
+Add this line to Gemfile:
+<pre>gem 'ar-octopus', '0.0.8', :require => "octopus"</pre>
+
+Octopus is working! now you could start using it, by creating a shards.yml file, see this <a href="http://wiki.github.com/tchandy/octopus/config-file"> page</a>.

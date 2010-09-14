@@ -2,7 +2,7 @@ If you have replicated database configured in shards.yml (see <a href="http://wi
 
 <pre>
 octopus:
-  entire_replicated: true
+  fully_replicated: true
 </pre>
 
 If the application isn't fully replicated, you need to specify on your models what will be replicated, with this syntax:

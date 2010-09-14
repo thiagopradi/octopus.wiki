@@ -22,6 +22,7 @@ Also, if you want to send some queries to a specific slave or to a master, you c
 <pre>
 #sends the query to master
 User.using(:master).count
+
 #Sends the query to specific slave
 User.using(:slave_1).count
 

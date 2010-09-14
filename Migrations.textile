@@ -1,1 +1,68 @@
-This page is about octopus migrations.
+<h1> Migrations </h1>
+<p> Octopus allow you to send migrations to specific shards. If you don't specify what shard to send the migration, Octopus will send the migration to master database specified in database.yml. </p>
+
+<h2> Code Examples: </h2>
+<p> To send a migration to specific shard: </p>
+<pre>
+# This will send the migration to the shard named "canada"
+class CreateUsersOnCanada < ActiveRecord::Migration
+  using(:canada)
+
+  def self.up
+    User.create!(:name => "Sharding")
+  end
+
+  def self.down
+    User.delete_all()
+  end
+end
+</pre>
+
+<p> To send a migration to multiple shards: </p>
+<pre>
+# This will send the migration to the shards named "canada" and "brazil"
+class CreateUsersOnBothShards < ActiveRecord::Migration
+  using(:brazil, :canada)
+
+  def self.up
+    User.create!(:name => "Both")
+  end
+
+  def self.down
+    User.delete_all()
+  end
+end
+</pre>
+
+<p> To send a migration to a group of shards: </p>
+<pre>
+# This will send the migration to the all shards inside the "country_shards" group
+class CreateUsersOnShardsOfAGroup < ActiveRecord::Migration
+  using_group(:country_shards)
+
+  def self.up
+    User.create!(:name => "Group")
+  end
+
+  def self.down
+    User.delete_all()
+  end
+end
+</pre>
+
+<p> To send a migration to a multiple groups of shards: </p>
+<pre>
+# This will send the migration to the all shards inside the "country_shards" 
+# and "history_shards" groups
+class CreateUsersOnMultiplesGroups < ActiveRecord::Migration
+  using_group(:country_shards, :history_shards)
+
+  def self.up
+    User.create!(:name => "MultipleGroup")
+  end
+
+  def self.down
+    User.delete_all()
+  end
+end
+</pre>

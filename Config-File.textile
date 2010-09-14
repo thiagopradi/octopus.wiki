@@ -3,21 +3,19 @@
 
 <pre>
 octopus:
-  octopus_enviroments:
+  enviroments:
     - development
     - production
   development:
-    shards:
-      shard_one:
-        host: localhost
-        adapter: mysql
-        database: app_development
+    shard_one:
+      host: localhost
+      adapter: mysql
+      database: app_development
   production:
-    shards:
-      shard_production:
-        host: localhost
-        adapter: mysql
-        database: app_production
+    shard_production:
+      host: localhost
+      adapter: mysql
+      database: app_production
 </pre>
 
 <p> In this example, you have two shards, named shard_five and shard_one. This is a example of a config file using rails, when you have a shard for development, and another for production. You also need to specify what enviroments octopus will runs, with the octopus_enviroments tag. All configs should start with the  'octopus' tag. The difference stays when you have a application that isn't running rails, so octopus will assume that you don't have shards for enviroments, like this example:</p>
@@ -104,12 +102,11 @@ octopus:
 <pre>
 octopus:
   development:
-    shards:
-      postgres_shard:
-        adapter: postgresql
-        username: postgres
-        password:
-        database: octopus_shard1
-        encoding: unicode
+    postgres_shard:
+      adapter: postgresql
+      username: postgres
+      password:
+      database: octopus_shard1
+      encoding: unicode
 </pre>
 <p>  If you have duplicated shards names or groups names, Octopus will raise a exception, helping the programmer to fix the problem. </p>

@@ -17,7 +17,7 @@ User.using(:canada).using(:master).using(:canada).create!(:name => 'oi')
 <p> You could also pass a block to #using method, and #using method will send all queries inside the block to a specific shard: </p>
 <pre>
 #This will create a new user and a new client in "canada" shard
-User.using(:canada) do
+Octopus.using(:canada) do
     User.create(:name => "User")
     Client.create(:name => "Client")
 end
@@ -27,7 +27,7 @@ end
 <pre>
 class User < ActiveRecord::Base
   def awesome_queries
-    using(:canada) do
+    Octopus.using(:canada) do
       User.create(:name => "teste")
       Dog.create(:name => "Xpto")
     end
@@ -45,7 +45,7 @@ class ApplicationController < ActionController::Base
   around_filter :select_shard      
 
   def select_shard
-    using(current_user.country) do
+    Octopus.using(current_user.country) do
       yield
     end
   end

@@ -11,5 +11,5 @@ ree-1.8.7-2010.02 > user.current_shard
  => :slave1 
 </pre>
 
-<p>Octopus also handles associations. When you try to get a object that is associated to another object, you could use normal syntax to get the objects. Examples: </p>
+<p>Octopus also handles associations. When you try to get a object that is associated to another object, you could use normal ActiveRecord syntax to get the objects. Examples: </p>
 <pre></pre>

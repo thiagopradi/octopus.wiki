@@ -3,9 +3,9 @@
 
 <pre>
 octopus:
-  excluded_enviroments:
-    - test
-    - cucumber
+  octopus_enviroments:
+    - development
+    - production
   development:
     shards:
       shard_one:
@@ -20,7 +20,7 @@ octopus:
         database: app_production
 </pre>
 
-<p> In this example, you have two shards, named shard_five and shard_one. This is a example of a config file using rails, when you have a shard for development, and another for production. All configs should start with the  'octopus' tag. The difference stays when you have a application that isn't running rails, so octopus will assume that you don't have shards for enviroments, like this example:</p>
+<p> In this example, you have two shards, named shard_five and shard_one. This is a example of a config file using rails, when you have a shard for development, and another for production. You also need to specify what enviroments octopus will runs, with the octopus_enviroments tag. All configs should start with the  'octopus' tag. The difference stays when you have a application that isn't running rails, so octopus will assume that you don't have shards for enviroments, like this example:</p>
 
 <pre>
 octopus:
@@ -75,23 +75,24 @@ octopus:
 <pre>
 octopus:
   replicated: true
-  shards:
-    slave1:
-      adapter: mysql
-      host: localhost
-      database: octopus_shard2
-    slave2:
-      adapter: mysql
-      host: localhost
-      database: octopus_shard3
-    slave3:
-      adapter: mysql
-      host: localhost
-      database: octopus_shard4
-    slave4:
-      adapter: mysql
-      host: localhost
-      database: octopus_shard5
+  production:
+    shards:
+      slave1:
+        adapter: mysql
+        host: localhost
+        database: octopus_shard2
+      slave2:
+        adapter: mysql
+        host: localhost
+        database: octopus_shard3
+      slave3:
+        adapter: mysql
+        host: localhost
+        database: octopus_shard4
+      slave4:
+        adapter: mysql
+        host: localhost
+        database: octopus_shard5
 </pre>
 
 <p> If Octopus finds the directive replicated: true, it will assume all shards as slaves, and the database specified in database.yml as master database. In a normal setup, octopus will just use replication for models that are marked as 'replicated_model'. So, if you want to send all writes queries will be sent to master, and all reads queries to slaves, you need to enable with the following line:</p>
@@ -102,12 +103,13 @@ octopus:
 <p> Octopus also supports different shards that runs on different databases, like if you have a PostgreSQL Shard, and the master database is MySQL, no problem, Octopus will handle this for you ;-), just specify in the config file and all will work:</p>
 <pre>
 octopus:
-  shards:
-    postgres_shard:
-      adapter: postgresql
-      username: postgres
-      password:
-      database: octopus_shard1
-      encoding: unicode
+  development:
+    shards:
+      postgres_shard:
+        adapter: postgresql
+        username: postgres
+        password:
+        database: octopus_shard1
+        encoding: unicode
 </pre>
 <p>  If you have duplicated shards names or groups names, Octopus will raise a exception, helping the programmer to fix the problem. </p>

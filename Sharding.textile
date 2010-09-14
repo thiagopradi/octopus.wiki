@@ -44,10 +44,8 @@ u.awesome_queries()
 class ApplicationController < ActionController::Base
   around_filter :select_shard      
 
-  def select_shard
-    Octopus.using(current_user.country) do
-      yield
-    end
+  def select_shard(&block)
+    Octopus.using(current_user.country, &block)
   end
 end
 </pre>

@@ -1,4 +1,4 @@
-If you have replicated database configured in shards.yml (see <a href="http://wiki.github.com/tchandy/octopus/config-file"> Config File </a> for more info), Octopus will automatic send all writes queries to master, and all read queries to slaves. You should specify on models what model will be replicated, with this syntax:
+If you have replicated database configured in shards.yml (see <a href="http://wiki.github.com/tchandy/octopus/config-file"> Config File </a> for more info), Octopus will automatic send all writes to master, and all reads to slaves. You should specify on your models what model will be replicated, with this syntax:
 
 <pre>
 #This class is replicated
@@ -10,8 +10,8 @@ end
 Basically, you could have multiple slaves, they will be selected via simple round robin algorithm. Also, if you want to send some queries to a specific slave or to a master, use this syntax:
 
 <pre>
-   #sends the query to master
-   User.using(:master).count
-   #Sends the query to specific slave
-   User.using(:slave_1).count
+#sends the query to master
+User.using(:master).count
+#Sends the query to specific slave
+User.using(:slave_1).count
 </pre>

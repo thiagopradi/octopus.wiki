@@ -74,23 +74,22 @@ octopus:
 octopus:
   replicated: true
   production:
-    shards:
-      slave1:
-        adapter: mysql
-        host: localhost
-        database: octopus_shard2
-      slave2:
-        adapter: mysql
-        host: localhost
-        database: octopus_shard3
-      slave3:
-        adapter: mysql
-        host: localhost
-        database: octopus_shard4
-      slave4:
-        adapter: mysql
-        host: localhost
-        database: octopus_shard5
+    slave1:
+      adapter: mysql
+      host: localhost
+      database: octopus_shard2
+    slave2:
+      adapter: mysql
+      host: localhost
+      database: octopus_shard3
+    slave3:
+      adapter: mysql
+      host: localhost
+      database: octopus_shard4
+    slave4:
+      adapter: mysql
+      host: localhost
+      database: octopus_shard5
 </pre>
 
 <p> If Octopus finds the directive replicated: true, it will assume all shards as slaves, and the database specified in database.yml as master database. In a normal setup, octopus will just use replication for models that are marked as 'replicated_model'. So, if you want to send all writes queries will be sent to master, and all reads queries to slaves, you need to enable with the following line:</p>

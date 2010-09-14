@@ -42,13 +42,12 @@ u.awesome_queries()
 <p> The shard could also be specify in the ActionController or Any subclass. All resquests from that controller will be executed in the selected shard. </p>
 <pre>
 class ApplicationController < ActionController::Base
-      around_filter :select_shard      
+  around_filter :select_shard      
 
-      def select_shard
-        using(current_user.country) do
-          yield
-        end
-      end
-
+  def select_shard
+    using(current_user.country) do
+      yield
     end
+  end
+end
 </pre>

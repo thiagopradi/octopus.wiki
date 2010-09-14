@@ -70,4 +70,6 @@ production:
       host: localhost
       database: octopus_shard5
 </pre>
-<p> If Octopus finds the directive replicated: true, it will assume all shards as slaves, and the database specified in database.yml as master database. So, all writes queries will be sent to master, and all reads queries to slaves. </p>
+<p> If Octopus finds the directive replicated: true, it will assume all shards as slaves, and the database specified in database.yml as master database. So, all writes queries will be sent to master, and all reads queries to slaves. if you have some shards specified inside a group, octopus will see them as normal slaves. </p>
+
+<p>  If you have duplicated shards names or groups names, Octopus will raise a exception, helping the programmer to fix the problem. </p>

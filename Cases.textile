@@ -1,0 +1,2 @@
+<h2>  Brazilian Car tracking company.</h2>
+This solution uses Octopus with a replicated database. but in this case, we don't need to send all read queries to the slave. We use Octopus to move some heavy reports to the slave, that are making our database/server slow. So, octopus is configured as sharding, and we wrap our reports inside a Octopus.using block.

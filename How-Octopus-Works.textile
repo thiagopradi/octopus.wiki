@@ -2,3 +2,11 @@
 <p> Octopus works using the <a href="http://en.wikipedia.org/wiki/Proxy_pattern"> Proxy Pattern </a>. Basically, Octopus build a proxy between ActiveRecord and Database Connection. The proxy object handles the way of executing queries, when send to multiple shards, or send to master when the database is replicated. Default behaviours are: </p>
 * Replication: Writes queries are sent to master, and reads queries are sent to slaves.
 * Sharding: Writes/Reads queries are sent to master, unless you specified a shard to send the query.
+
+<p> Each ActiveRecord objects know their current shard, that is setted after the object is created using callbacks. Example: </p>
+<pre> 
+ree-1.8.7-2010.02 > user = User.using(:slave1).create!(:name => "Thiago")
+ => #<User id: 1, name: "Thiago", birthday: nil, created_at: "2010-07-15 17:35:10", updated_at: "2010-07-15 17:35:10"> 
+ree-1.8.7-2010.02 > user.current_shard
+ => :slave1 
+</pre>

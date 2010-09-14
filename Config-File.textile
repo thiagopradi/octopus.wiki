@@ -1,0 +1,73 @@
+<h3> Config File </h3>
+<p> To enable shard, you need to create a file named shards.yml in your config directory inside your rails application. If you want to use octopus in a plain ruby application, create a folder named config, and put the file inside them. The shards.yml file should looks like this:</p>
+
+<pre>
+  production:
+    shards:
+      shard_five:
+        adapter: mysql
+        host: localhost
+        database: octopus_shard5
+
+      shard_one:
+        adapter: mysql
+        host: localhost
+        database: octopus_shard1
+</pre>
+
+<p> In this example, you have two shards, named shard_five and shard_one. You could also have a group of shards, and your config file will look like this:</p>
+
+<pre>
+  production:
+    shards:
+      history_shards:
+        aug2009:
+          adapter: mysql
+          host: localhost
+          database: octopus_shard2
+        aug2010:
+          adapter: mysql
+          host: localhost
+          database: octopus_shard3
+        aug2011:
+          adapter: mysql
+          host: localhost
+          database: octopus_shard4
+
+      country_shards:
+        canada:
+          adapter: mysql
+          host: localhost
+          database: octopus_shard5
+        brazil:
+          adapter: mysql
+          host: localhost
+          database: octopus_shard6
+        russia:
+          adapter: mysql
+          host: localhost
+          database: octopus_shard7
+</pre>
+<p> So, this enables you to send queries to a group of shards. if you want replication, you need to add some lines, like this:</p>
+<pre>
+production:
+  replicated: true
+  shards:
+    slave1:
+      adapter: mysql
+      host: localhost
+      database: octopus_shard2
+    slave2:
+      adapter: mysql
+      host: localhost
+      database: octopus_shard3
+    slave3:
+      adapter: mysql
+      host: localhost
+      database: octopus_shard4
+    slave4:
+      adapter: mysql
+      host: localhost
+      database: octopus_shard5
+</pre>
+<p> If Octopus finds the directive replicated: true, it will assume all shards as slaves, and the database specified in database.yml as master database. So, all writes queries will be sent to master, and all reads queries to slaves. </p>

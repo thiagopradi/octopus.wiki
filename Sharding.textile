@@ -1,0 +1,45 @@
+<h1> Sharding </h1>
+<p> Octopus allows you to do Database Sharding. This means you could send some queries to specific shards, or pick one shard, and use it as the default database for your application. </p>
+
+<h2> Code Examples: </h2>
+<p> Sending a query to a specific shard: </p>
+<pre>
+#This will create a new user in "canada" shard
+User.using(:canada).create!(:name => 'oi')
+</pre>
+
+<p> The Api also allows dynamically change the shard: </p>
+<pre>
+#This will create a new user in "canada" shard
+User.using(:canada).using(:master).using(:canada).create!(:name => 'oi')
+</pre>
+
+<p> You could also pass a block to #using method, and #using method will send all queries inside the block to a specific shard: </p>
+<pre>
+#This will create a new user and a new client in "canada" shard
+User.using(:canada) do
+    User.create(:name => "User")
+    Client.create(:name => "Client")
+end
+</pre>
+
+<p> the using method is also available for User instances: </p>
+<pre>
+class User < ActiveRecord::Base
+  def awesome_queries
+    using(:canada) do
+      User.create(:name => "teste")
+      Dog.create(:name => "Xpto")
+    end
+  end
+end
+
+# This will create a new user and a new dog in the canada shard:
+u = User.new
+u.awesome_queries()
+</pre>
+
+<p> The shard could also be specify in the ActionController. </p>
+<pre>
+#TODO
+</pre>

@@ -12,13 +12,13 @@ octopus:
       adapter: mysql
       database: app_development
   production:
-    shard_production:
+    shard_one:
       host: localhost
       adapter: mysql
       database: app_production
 </pre>
 
-<p> In this example, you have two shards, named shard_five and shard_one. This is a example of a config file using rails, when you have a shard for development, and another for production. You also need to specify what enviroments octopus will runs, with the octopus_enviroments tag. All configs should start with the  'octopus' tag. The difference stays when you have a application that isn't running rails, so octopus will assume that you don't have shards for enviroments, like this example:</p>
+<p> In this example, you have one shard for each enviroment, named shard_one. This is a example of a config file using rails, when you have a shard for development, and another for production. You also need to specify what enviroments octopus will runs, with the octopus_enviroments tag. All configs should start with the  'octopus' tag. The difference stays when you have a application that isn't running rails, so octopus will assume that you don't have shards for enviroments, like this example:</p>
 
 <pre>
 octopus:

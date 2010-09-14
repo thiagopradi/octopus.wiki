@@ -2,23 +2,46 @@
 <p> To enable shard, you need to create a file named shards.yml in your config directory inside your rails application. If you want to use octopus in a plain ruby application, create a folder named config, and put the file inside them. The shards.yml file should looks like this:</p>
 
 <pre>
+octopus:
+  excluded_enviroments:
+    - test
+    - cucumber
+  development:
+    shards:
+      shard_one:
+        host: localhost
+        adapter: mysql
+        database: app_development
   production:
     shards:
-      shard_five:
-        adapter: mysql
+      shard_production:
         host: localhost
-        database: octopus_shard5
-
-      shard_one:
         adapter: mysql
-        host: localhost
-        database: octopus_shard1
+        database: app_production
 </pre>
 
-<p> In this example, you have two shards, named shard_five and shard_one. You could also have a group of shards, and your config file will look like this:</p>
+<p> In this example, you have two shards, named shard_five and shard_one. This is a example of a config file using rails, when you have a shard for development, and another for production. All configs should start with the  'octopus' tag. The difference stays when you have a application that isn't running rails, so octopus will assume that you don't have shards for enviroments, like this example:</p>
 
 <pre>
-  production:
+octopus:
+  shards:
+    alone_shard:
+      adapter: mysql
+      host: localhost
+      database: octopus_shard5
+
+    postgresql_shard:
+      adapter: postgresql
+      username: postgres
+      password:
+      database: octopus_shard1
+      encoding: unicode
+</pre>
+
+<p>  Octopus also works with groups of shards. with groups, you could send queries to all members of a group. This is how the config file should looks:  </p>
+
+<pre>
+  octopus:
     shards:
       history_shards:
         aug2009:
@@ -48,9 +71,9 @@
           host: localhost
           database: octopus_shard7
 </pre>
-<p> So, this enables you to send queries to a group of shards. if you want replication, you need to add some lines, like this:</p>
+<p> If you want replication, you need to add some lines, like this:</p>
 <pre>
-production:
+octopus:
   replicated: true
   shards:
     slave1:
@@ -70,10 +93,15 @@ production:
       host: localhost
       database: octopus_shard5
 </pre>
-<p> If Octopus finds the directive replicated: true, it will assume all shards as slaves, and the database specified in database.yml as master database. So, all writes queries will be sent to master, and all reads queries to slaves. if you have some shards specified inside a group, octopus will see them as normal slaves. </p>
+
+<p> If Octopus finds the directive replicated: true, it will assume all shards as slaves, and the database specified in database.yml as master database. In a normal setup, octopus will just use replication for models that are marked as 'replicated_model'. So, if you want to send all writes queries will be sent to master, and all reads queries to slaves, you need to enable with the following line:</p>
+
+<pre>  entire_replicated: true </pre>
+
+ <p> if you have some shards specified inside a group, octopus will see them as normal slaves. </p>
 <p> Octopus also supports different shards that runs on different databases, like if you have a PostgreSQL Shard, and the master database is MySQL, no problem, Octopus will handle this for you ;-), just specify in the config file and all will work:</p>
 <pre>
-production:
+octopus:
   shards:
     postgres_shard:
       adapter: postgresql

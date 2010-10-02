@@ -1,0 +1,1 @@
+At this time, Octopus only supports thinking sphinx with replicated databases. and to works, you need to use this fork of thinking sphinx: <a href="http://github.com/carlosbrando/thinking-sphinx"> carlosbrando fork </a>

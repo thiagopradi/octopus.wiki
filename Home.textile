@@ -1,6 +1,9 @@
 <h2> Octopus - Easy Database Sharding for ActiveRecord </h2>
 
-<p> Octopus is a new way of doing database sharding with ActiveRecord. This projects contains ideas from the creator, and from a bunch of other projects that already have implemented Database Sharding. Octopus supports Replication / Sharding </p>
+<p> Octopus is a new way of doing database sharding with ActiveRecord. This projects contains ideas from the creator, and from a bunch of other projects that already have implemented Database Sharding. Octopus supports [[Replication | https://github.com/tchandy/octopus/wiki/Replication ]] / [[Sharding | https://github.com/tchandy/octopus/wiki/Sharding]] </p>
 
-<p> The Documents are here: </p>
+<p> Some links that could help you: </p>
 [[Wiki Pages | https://github.com/tchandy/octopus/wiki/_pages]]
+[[Sharding Example | https://github.com/tchandy/octopus_sharding_example]]
+[[Replication Example | https://github.com/tchandy/octopus_replication_example]]
+[[Sinatra Example | https://github.com/tchandy/octopus_sinatra]]

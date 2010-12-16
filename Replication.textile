@@ -24,6 +24,8 @@ octopus:
       <<: *mysql
 </pre>
 
+<h2> Partial Replication </h2>
+
 If the application isn't fully replicated, you need to specify on your config file, and also in your models what will be replicated:
 
 <h4> Config File </h4>

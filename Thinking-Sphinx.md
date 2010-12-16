@@ -1,1 +1,4 @@
-At this time, Octopus only supports thinking sphinx with replicated databases. and to works, you need to use this fork of thinking sphinx: <a href="http://github.com/carlosbrando/thinking-sphinx"> carlosbrando fork </a>
+At this time, Octopus only supports thinking sphinx with replicated databases. 
+
+Thiking Sphinx offers support to Octopus out of the box, check it out:
+[[Thiking Sphinx + Octopus | http://freelancing-god.github.com/ts/en/common_issues.html#other_adapters]]

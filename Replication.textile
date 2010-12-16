@@ -1,12 +1,58 @@
-If you have replicated database configured in shards.yml (see <a href="http://wiki.github.com/tchandy/octopus/config-file"> Config File </a> for more info), Octopus will send all writes to master, and all reads to slaves. You should specify if you application is fully replicated, or just some models are replicated. For default, Octopus will assume that you application isn't fully replicated. if you want to make your application fully replicated, the following line needs to be added to shards.yml:
+If you have replicated database configured in shards.yml (see <a href="http://wiki.github.com/tchandy/octopus/config-file"> Config File </a> for more info), Octopus will send all writes to master, and all reads to slaves. You should specify if you application is fully replicated, or just some models are replicated. For default, Octopus will assume that you application is fully replicated. Here is how your confing file should looks like:
 
 <pre>
 octopus:
-  fully_replicated: true
+  replicated: true
+  environments:
+    - staging
+    - production
+
+  staging:
+    slave1:
+      database: octopus_shard2
+      <<: *mysql
+    slave2:
+      database: octopus_shard3
+      <<: *mysql
+
+  production:
+    slave3:
+      database: octopus_shard4
+      <<: *mysql
+    slave4:
+      database: octopus_shard5
+      <<: *mysql
 </pre>
 
-If the application isn't fully replicated, you need to specify on your models what will be replicated, with this syntax:
+If the application isn't fully replicated, you need to specify on your config file, and also in your models what will be replicated:
 
+<h4> Config File </h4>
+<pre>
+octopus:
+  replicated: true
+  fully_replicated: false
+  environments:
+    - staging
+    - production
+
+  staging:
+    slave1:
+      database: octopus_shard2
+      <<: *mysql
+    slave2:
+      database: octopus_shard3
+      <<: *mysql
+
+  production:
+    slave3:
+      database: octopus_shard4
+      <<: *mysql
+    slave4:
+      database: octopus_shard5
+      <<: *mysql
+</pre>
+
+<h4> Class Syntax </h4>
 <pre>
 #This class is replicated, writes to master and reads to slave.
 class Cat < ActiveRecord::Base
@@ -15,7 +61,7 @@ end
 </pre> 
 
 <h2> Multiples Slaves </h2>
-Basically, Octopus supports multiples slaves. Octopus will pick one shard using a round robin algorithm. 
+Octopus supports multiples slaves. Octopus will pick one shard using a round robin algorithm. 
 
 <h2>Queries to specific shards </h2>
 Also, if you want to send some queries to a specific slave or to a master, you could use normal sharding feature, examples:

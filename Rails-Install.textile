@@ -6,7 +6,7 @@ To Use octopus inside rails:
 Install  the octopus gem:
 <pre> sudo gem install ar-octopus </pre>
 
-Add this line to enviroment.rb:
+Add this line to environment.rb:
 <pre>config.gem 'ar-octopus', :lib => "octopus"</pre>
 
 <h2> Rails 3.x </h2>

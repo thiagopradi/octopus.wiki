@@ -3,7 +3,7 @@
 
 <pre>
 octopus:
-  enviroments:
+  environments:
     - development
     - production
   development:

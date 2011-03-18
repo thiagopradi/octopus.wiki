@@ -18,7 +18,7 @@ octopus:
       database: app_production
 </pre>
 
-<p> In this example, you have one shard for each enviroment, named shard_one. This is a example of a config file using rails, when you have a shard for development, and another for production. You also need to specify what environments octopus will runs, with the octopus_environments tag. All configs should start with the  'octopus' tag. The difference stays when you have a application that isn't running rails, so octopus will assume that you don't have shards for environments, like this example:</p>
+<p> In this example, you have one shard for each environment, named shard_one. This is a example of a config file using rails, when you have a shard for development, and another for production. You also need to specify what environments octopus will runs, with the octopus_environments tag. All configs should start with the  'octopus' tag. The difference stays when you have a application that isn't running rails, so octopus will assume that you don't have shards for environments, like this example:</p>
 
 <pre>
 octopus:

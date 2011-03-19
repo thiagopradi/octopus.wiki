@@ -2,8 +2,8 @@ For default, Octopus will clean the table name of the model after each #using ca
 
 To set a default table name, use octopus_set_table_name:
 
-`class Bacon < ActiveRecord::Base
-   octopus_set_table_name("yummy")
-end`
+    class Bacon < ActiveRecord::Base
+      octopus_set_table_name("yummy")
+    end
 
 

@@ -49,3 +49,23 @@ class ApplicationController < ActionController::Base
   end
 end
 </pre>
+
+
+<p>If you need dynamic shards using shards configuration saved in database, you can create a initializer containing something as this example:</p>
+<pre>
+begin
+  shards = {:my_shards => {}}
+  Shard.find(:all).each do |shard|
+    shards[:my_shards][shard.database] = {:host => shard.host, :adapter => shard.adapter, :database => shard.database, :username => shard.username, :password => shard.password, :port => shard.port}
+  end
+
+ Octopus.setup do |config|
+    config.shards = shards
+    config.environments = [:production, :staging]
+  end
+
+rescue ActiveRecord::StatementInvalid => e
+  puts e
+end
+</pre>
+<p>Now you can use all shards saved in your database, without declare one by one in shards.yml, and you have a group named 'my_shards' can be used in migrations</p>

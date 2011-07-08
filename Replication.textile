@@ -1,4 +1,4 @@
-If you have replicated database configured in shards.yml (see <a href="http://wiki.github.com/tchandy/octopus/config-file"> Config File </a> for more info), Octopus will send all writes to master, and all reads to slaves. You should specify if you application is fully replicated, or just some models are replicated. For default, Octopus will assume that your application is fully replicated. Here is how your confing file should looks like:
+If you have replicated database configured in shards.yml (see <a href="http://wiki.github.com/tchandy/octopus/config-file"> Config File </a> for more info), Octopus will send all writes to master, and all reads to slaves. You should specify if you application is fully replicated, or just some models are replicated. For default, Octopus will assume that your application is fully replicated. Here is how your confing file should look:
 
 <pre>
 octopus:

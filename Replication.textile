@@ -3,7 +3,7 @@ If you have replicated database configured in shards.yml (see <a href="http://wi
 <pre>
 octopus:
   replicated: true
-  environments:
+  octopus_environments:
     - staging
     - production
 
@@ -33,7 +33,7 @@ If the application isn't fully replicated, you need to specify on your config fi
 octopus:
   replicated: true
   fully_replicated: false
-  environments:
+  octopus_environments:
     - staging
     - production
 

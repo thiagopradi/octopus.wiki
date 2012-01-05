@@ -7,3 +7,4 @@
 [[Sharding Example | https://github.com/tchandy/octopus_sharding_example]]
 [[Replication Example | https://github.com/tchandy/octopus_replication_example]]
 [[Sinatra Example | https://github.com/tchandy/octopus_sinatra]]
+[[Another Replication Example | https://github.com/pmatsinopoulos/octopus_replication_example]]

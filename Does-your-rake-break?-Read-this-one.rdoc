@@ -1,0 +1,7 @@
+When started my encounter with Octopus, I had the problem that +rake+ was broken. I suspect a problem that is around +environments+ word that Octopus is using. I do not really know why. To overcome the problem, I removed <tt>:require => 'octopus'</tt> from +Gemfile+ and moved this to the model files that really needed Octopus.
+
+See a {Replication example}[https://github.com/pmatsinopoulos/octopus_replication_example] project that I built for more details.
+
+(Note: I have opened an issue[https://github.com/tchandy/octopus/issues/65] on Octopus about that)
+
+

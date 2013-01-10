@@ -7,3 +7,4 @@ To set a default table name, use octopus_set_table_name:
     end
 
 
+Note that this method is no longer part of recent versions.  Calling set_table_name() appears to work in my testing.

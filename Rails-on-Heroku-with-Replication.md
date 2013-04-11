@@ -1,4 +1,4 @@
-## Setup
+## Configuration
 
 First, install the gem as usual (see 'Install' section in [the README](https://github.com/tchandy/octopus#readme)).
 
@@ -48,26 +48,29 @@ configs = slave_keys.map do |env_key|
 
   config['host'] = uri.host
   config['port'] = uri.port
-  
+
   # config['params'] = CGI.parse(uri.query || "")
   config
 end
 
 %>
-
 octopus:
   replicated: true
   fully_replicated: true
-  <%= ENV["RAILS_ENV"] || ENV["RACK_ENV"] %>:
-    <% configs.each_with_index do |c, i| %>
-      <%= "slave_#{i + 1}" %>:
-        <%= attribute "adapter",  c['adapter'] %>
-        <%= attribute "database", c['database'] %>
-        <%= attribute "username", c['username'] %>
-        <%= attribute "password", c['password'], true %>
-        <%= attribute "host",     c['host'] %>
-        <%= attribute "port",     c['port'] %>
+  <% if configs.present? %>
+    environments:
+      <%= "- #{ENV["RAILS_ENV"] || ENV["RACK_ENV"]}" %>
+    <%= ENV["RAILS_ENV"] || ENV["RACK_ENV"] %>:
+      <% configs.each_with_index do |c, i| %>
+        <%= "slave_#{i + 1}" %>:
+          <%= attribute "adapter",  c['adapter'] %>
+          <%= attribute "database", c['database'] %>
+          <%= attribute "username", c['username'] %>
+          <%= attribute "password", c['password'], true %>
+          <%= attribute "host",     c['host'] %>
+          <%= attribute "port",     c['port'] %>
 
+      <% end %>
     <% end %>
 ```
 

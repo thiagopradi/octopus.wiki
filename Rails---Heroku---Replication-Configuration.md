@@ -1,6 +1,6 @@
 ## Setup
 
-First, install the gem as usual (see [readme](https://github.com/tchandy/octopus#readme).
+First, install the gem as usual (see [readme](https://github.com/tchandy/octopus#readme)).
 
 If you have one or more read-only followers on a Heroku deployment, to have each follower configured correctly as slaves for Octopus, place the following dynamic configuration in `config/shards.yml`:
 

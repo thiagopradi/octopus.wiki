@@ -6,7 +6,6 @@ If you have one or more read-only followers on a Heroku deployment, to have each
 
 ```
 <%
-
 require 'cgi'
 require 'uri'
 
@@ -24,54 +23,60 @@ def attribute(name, value, force_string = false)
   end
 end
 
-master_url = ENV['DATABASE_URL']
-slave_keys = ENV.keys.select{|k| k =~ /HEROKU_POSTGRESQL_.*_URL/}
-slave_keys.delete_if{ |k| ENV[k] == master_url }
+configs = case Rails.env
+when 'development', 'test'
+  # use dev and test DB as feaux 'slave'
+  [YAML::load_file(File.open("config/database.yml"))[Rails.env]]
+else
+  # staging, production, etc with Heroku config vars for slave DBs
+  master_url = ENV['DATABASE_URL']
+  slave_keys = ENV.keys.select{|k| k =~ /HEROKU_POSTGRESQL_.*_URL/}
+  slave_keys.delete_if{ |k| ENV[k] == master_url }
 
-configs = slave_keys.map do |env_key|
-  config ={}
-  begin
-    uri = URI.parse(ENV["#{env_key}"])
-  rescue URI::InvalidURIError
-    raise "Invalid DATABASE_URL"
+  slave_keys.map do |env_key|
+    config = {}
+    begin
+      uri = URI.parse(ENV["#{env_key}"])
+    rescue URI::InvalidURIError
+      raise "Invalid DATABASE_URL"
+    end
+
+    raise "No RACK_ENV or RAILS_ENV found" unless ENV["RAILS_ENV"] || ENV["RACK_ENV"]
+
+    config['adapter'] = uri.scheme
+    config['adapter'] = "postgresql" if config['adapter'] == "postgres"
+
+    config['database'] = (uri.path || "").split("/")[1]
+
+    config['username'] = uri.user
+    config['password'] = uri.password
+
+    config['host'] = uri.host
+    config['port'] = uri.port
+
+    # config['params'] = CGI.parse(uri.query || "")
+    config
   end
-
-  raise "No RACK_ENV or RAILS_ENV found" unless ENV["RAILS_ENV"] || ENV["RACK_ENV"]
-
-  config['adapter'] = uri.scheme
-  config['adapter'] = "postgresql" if config['adapter'] == "postgres"
-
-  config['database'] = (uri.path || "").split("/")[1]
-
-  config['username'] = uri.user
-  config['password'] = uri.password
-
-  config['host'] = uri.host
-  config['port'] = uri.port
-
-  # config['params'] = CGI.parse(uri.query || "")
-  config
 end
-
 %>
 octopus:
   replicated: true
   fully_replicated: true
   <% if configs.present? %>
-    environments:
-      <%= "- #{ENV["RAILS_ENV"] || ENV["RACK_ENV"]}" %>
-    <%= ENV["RAILS_ENV"] || ENV["RACK_ENV"] %>:
-      <% configs.each_with_index do |c, i| %>
-        <%= "slave_#{i + 1}" %>:
-          <%= attribute "adapter",  c['adapter'] %>
-          <%= attribute "database", c['database'] %>
-          <%= attribute "username", c['username'] %>
-          <%= attribute "password", c['password'], true %>
-          <%= attribute "host",     c['host'] %>
-          <%= attribute "port",     c['port'] %>
+  environments:
+    <%= "- #{ENV["RAILS_ENV"] || ENV["RACK_ENV"] || Rails.env}" %>
+  <%= ENV["RAILS_ENV"] || ENV["RACK_ENV"] || Rails.env %>:
+    <% configs.each_with_index do |c, i| %>
+    <%= "slave_#{i + 1}" %>:
+      <%= attribute "adapter",  c['adapter'] %>
+      <%= attribute "database", c['database'] %>
+      <%= attribute "username", c['username'] %>
+      <%= attribute "password", c['password'], true %>
+      <%= attribute "host",     c['host'] %>
+      <%= attribute "port",     c['port'] %>
 
-      <% end %>
     <% end %>
+  <% end %>
 ```
 
 This  configuration uses the environmental variables that Heroku sets up when you create your heroku-postgresql add-on databases to automatically set up any slaves that are present. This assumes that you desire all non-primary databases to be used as read-only slaves, and are thus set up for full replication (e.g. follow the primary database closely).
@@ -94,6 +99,8 @@ Slave(s):
 ```
 [Shard: slave_2]  Person Load (0.2ms)  SELECT "people".* FROM "people" 
 ```
+
+There was a bug with this logging customization for the recommended Rails configuration format (used above), this was fixed as of '89f3e90'.
 
 ## Initializer
 

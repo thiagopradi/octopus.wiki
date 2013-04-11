@@ -100,7 +100,7 @@ Slave(s):
 [Shard: slave_2]  Person Load (0.2ms)  SELECT "people".* FROM "people" 
 ```
 
-There was a bug with this logging customization for the recommended Rails configuration format (used above), this was fixed as of '89f3e90'.
+There was a bug with this logging customization for the recommended Rails configuration format (used above), this was fixed as of `89f3e90`.
 
 ## Initializer
 

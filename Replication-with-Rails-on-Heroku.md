@@ -2,9 +2,7 @@
 
 First, install the gem per instructions in the 'Install' section in [the README](https://github.com/tchandy/octopus#readme).
 
-Next, place [this dynamic Octopus configuration](https://gist.github.com/eprothro/5374472) in `config/shards.yml`. 
-
-This configures your [Heroku follower databases](https://devcenter.heroku.com/articles/heroku-postgres-follower-databases) as Octopus slaves for read-only replication usage.
+Next, place [this dynamic Octopus configuration](https://gist.github.com/eprothro/5374472) in `config/shards.yml`. This configures your [Heroku follower databases](https://devcenter.heroku.com/articles/heroku-postgres-follower-databases) as Octopus slaves for read-only replication usage.
 
 Finally, mark the appropriate AR models by using the `replicated_model` class method: 
 ```

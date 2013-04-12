@@ -4,21 +4,17 @@ First, install the gem as usual (see 'Install' section in [the README](https://g
 
 If you have one or more read-only [follower databases on a Heroku deployment](https://devcenter.heroku.com/articles/heroku-postgres-follower-databases), place [this dynamic Octopus configuration](https://gist.github.com/eprothro/5374472) in `config/shards.yml` to configure your followers as Octopus slaves for replication usage.
 
-This  configuration uses the environmental variables that Heroku sets up when you create your heroku-postgresql add-on databases to automatically set up any slaves that are present. This assumes that you desire all non-primary databases to be used as read-only slaves. If you don't, see the 'More Information and Options' section below for your options.
-
-Your primary database will be configured as usual by the configuration that [Heroku injects into database.yml](https://devcenter.heroku.com/articles/ruby-support#build-behavior).
-
-How closely your followers (slaves) follow master is application specific, so the followers are *not* configured to automatically send all read queries to the followers by default. In Octopus lingo, this does not mark your slaves as 'fully replicated'.
-
 Mark the appropriate AR models by setting `replicated_model`: 
 ```
 class StaticThing < ActiveRecord::Base
   replicated_model
 end
 ```
-This results in using your followers for read queries, and master for write queries on that model. This is appropriate for models that won't yield unexpected behavior when read queries come from a slave that may be a few seconds behind the master they follow.
+This results in your followers being used for read queries, and master for write queries for that model. This is appropriate for models that won't yield unexpected behavior when read queries come from a slave that may be a few seconds behind the master they follow.
 
-That's everything required to get started. You can read more about Octopus to learn how to use the `using` methods in controllers, models and AR relations in a more granular fashion, if needed. If you do, read below about the `Octopus.followers` monkey-patch to ensure your code is ready for future scaling, which is necessary until using_group functionality is more robust.
+That's everything required to get started with replication reads on Heroku with Octopus. 
+
+You can read more about Octopus to learn how to use the `using` methods in controllers, models and AR relations in a more granular fashion, if needed. If you do, use the `Octopus.followers` initializer monkey-patch to ensure your code is ready for future scaling.
 
 ## Initializer (Recommended)
 
@@ -26,8 +22,17 @@ Place [this initializer code](https://gist.github.com/eprothro/5374500) in `conf
   * Convenient logging of the slaves configured at app initialization
   * Use of `Octopus.followers` to retrieve configured followers
     * Example: `StaticThing.using(Octopus.followers).all`
+    * Necessary until `using_group` functionality is more robust.
+
+---
 
 ## More Information and Options
+
+This  configuration uses the environmental variables that Heroku sets up when you create your heroku-postgresql add-on databases to automatically set up any slaves that are present. This assumes that you desire all non-primary databases to be used as read-only slaves. If you don't, see the 'More Information and Options' section below for your options.
+
+Your primary database will still be configured as usual by the configuration that [Heroku injects into database.yml](https://devcenter.heroku.com/articles/ruby-support#build-behavior).
+
+How closely your followers (slaves) follow master is application specific. As such, this recommended configuration does *not* configure your application to automatically send all read queries to your followers by default. In Octopus lingo, your slaves will not be marked as 'fully replicated' with this configuration, and you a required to set the appropriate models with `replicated_model` to have queries sent to your followers. See 'Full Replication' below if this isn't desired for your application.
 
 ### Logging
 

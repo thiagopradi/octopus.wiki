@@ -1,4 +1,4 @@
-## Configuration (required)
+## Required Configuration
 
 First, install the gem as usual (see 'Install' section in [the README](https://github.com/tchandy/octopus#readme)).
 

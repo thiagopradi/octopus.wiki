@@ -4,7 +4,7 @@ First, install the gem as usual (see 'Install' section in [the README](https://g
 
 If you have one or more read-only [follower databases on a Heroku deployment](https://devcenter.heroku.com/articles/heroku-postgres-follower-databases), place [this dynamic Octopus configuration](https://gist.github.com/eprothro/5374472) in `config/shards.yml` to configure your followers as Octopus slaves for replication usage.
 
-This  configuration uses the environmental variables that Heroku sets up when you create your heroku-postgresql add-on databases to automatically set up any slaves that are present. This assumes that you desire all non-primary databases to be used as read-only slaves. If you don't, see the 'More Info and Options' section below for your options.
+This  configuration uses the environmental variables that Heroku sets up when you create your heroku-postgresql add-on databases to automatically set up any slaves that are present. This assumes that you desire all non-primary databases to be used as read-only slaves. If you don't, see the 'More Information and Options' section below for your options.
 
 Your primary database will be configured as usual by the configuration that [Heroku injects into database.yml](https://devcenter.heroku.com/articles/ruby-support#build-behavior).
 
@@ -27,7 +27,7 @@ Place [this initializer code](https://gist.github.com/eprothro/5374500) in `conf
   * Use of `Octopus.followers` to retrieve configured followers
     * Example: `StaticThing.using(Octopus.followers).all`
 
-## More Info and Options
+## More Information and Options
 
 ### Logging
 

@@ -15,7 +15,7 @@ end
 
 This will result in your followers being used for read queries, and master for write queries for that model. This is appropriate for models that won't yield unexpected behavior when read queries come from a slave that may be a few seconds behind the master they follow.
 
-That's everything required to get started with replication reads on Heroku with Octopus. 
+**That's it.**
 
 You can read more about Octopus in the repo README to learn how the `using` methods allow you to use your read-only followers in a more granular fashion in controllers, models and Active Record queries, if needed. If you do, the `Octopus.followers` initializer monkey-patch can help ensure your code is ready for future horizontal DB scaling without any code changes.
 
@@ -23,6 +23,17 @@ You can read more about Octopus in the repo README to learn how the `using` meth
 
 Place [this initializer code](https://gist.github.com/eprothro/5374500) in `config/initializers/octopus.rb` for:
   * Convenient logging of the slaves configured at app initialization
+    * 
+```
+=> Booting Thin
+=> Rails 3.2.12 application starting in production
+=> Ctrl-C to shutdown server
+=> 2 databases enabled as read-only slaves
+  * CRIMSON follower
+  * PINK follower
+>> Thin web server (codename Knife)
+>> Listening on 0.0.0.0:----, CTRL+C to stop
+```
   * Use of `Octopus.followers` to retrieve configured followers
     * Example: `StaticThing.using(Octopus.followers).all`
     * Necessary until `using_group` functionality is more robust.

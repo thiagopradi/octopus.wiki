@@ -126,7 +126,7 @@ Slave(s):
 
 There was a bug with this logging customization for the recommended Rails configuration format (used above), this was fixed as of issue/pull #166.
 
-## Initializer
+## Initializer (Recommended)
 
 Add the following to `config/initializers/octopus.rb` for:
   * Convenient logging of the slaves configured at app initialization
@@ -161,7 +161,7 @@ if Octopus.enabled?
 end
 ```
 
-## The Fine Print
+## More Info and Options
 
 ### Enabling/Disabling Followers as Slaves
 
@@ -183,4 +183,4 @@ Array.new(2){YAML::load_file(File.open("config/database.yml"))[Rails.env]}
 
 ### Additional Params in DB URL
 
-Heroku's dynamic configuration for your primary database allows you too add additional configuration params as URI params on the DB URL configuration variable [SO thread](http://stackoverflow.com/questions/10045302/how-to-increase-activerecord-thread-pool-size-on-heroku). The same is supported for slave configuration with the above dynamic Octopus configuration.
+Heroku's dynamic configuration for your primary database allows you too add additional configuration params as URI params on the DB URL configuration variable ([SO thread](http://stackoverflow.com/questions/10045302/how-to-increase-activerecord-thread-pool-size-on-heroku)). The same is supported for slave configuration with the above dynamic Octopus configuration.

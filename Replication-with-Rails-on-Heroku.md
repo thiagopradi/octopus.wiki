@@ -37,8 +37,7 @@ Place [this initializer code](https://gist.github.com/eprothro/5374500) in `conf
   * Use of `Octopus.followers` to retrieve configured followers
     * Example: `StaticThing.using(Octopus.followers).all`
     * Necessary until `using_group` functionality is more robust.
-
----
+  
 
 ## More Information and Options
 

@@ -92,20 +92,21 @@ octopus:
   <% end %>
 ```
 
-This  configuration uses the environmental variables that Heroku sets up when you create your heroku-postgresql add-on databases to automatically set up any slaves that are present. This assumes that you desire all non-primary databases to be used as read-only slaves. If you don't, see the 'Fine Print' section below.
+This  configuration uses the environmental variables that Heroku sets up when you create your heroku-postgresql add-on databases to automatically set up any slaves that are present. This assumes that you desire all non-primary databases to be used as read-only slaves. If you don't, see the 'More Info and Options' section below for your options.
 
-The primary database will be configured as usual by the configuration Heroku injects into database.yml.
+Your primary database will be configured as usual by the configuration that [Heroku injects into database.yml](https://devcenter.heroku.com/articles/ruby-support#build-behavior).
 
 How closely your followers (slaves) follow master is application specific, so the followers are not configured to automatically send all read queries to the followers by default. In Octopus lingo, we have not configured to be 'fully replicated'.
 
-You should now mark your AR models that are replicated by setting `replicated_model` in them, and slaves will be used for read queries, while master is used for write queries:
+Mark the appropriate AR models by setting `replicated_model`: 
 ```
 class StaticThing < ActiveRecord::Base
   replicated_model
 end
 ```
+This results in using your followers for read queries, and master for write queries on that model. This is appropriate for models that won't yield unexpected behavior when read queries come from a slave that may be a few seconds behind the master they follow.
 
-That's everything required to get started. You can read more about Octopus to learn how to use the `using` methods in controllers, models and AR relations in a more granular fashion, if needed. If you do, read below for how to use the `Octopus.followers` monkey-patch to ensure your code is ready for future scaling, which is necessary until using_group functionality is more robust.
+That's everything required to get started. You can read more about Octopus to learn how to use the `using` methods in controllers, models and AR relations in a more granular fashion, if needed. If you do, read below about the `Octopus.followers` monkey-patch to ensure your code is ready for future scaling, which is necessary until using_group functionality is more robust.
 
 ## Initializer (Recommended)
 
@@ -161,7 +162,7 @@ Follower(s):
 [Shard: pink_follower]  StaticThing Load (0.2ms)  SELECT "static_things".* FROM "static_things" 
 ```
 
-There was a bug with this logging customization for the recommended Rails configuration format (used above), this is fixed as of issue/pull #166. Use the (rocketmobile/octopus fork)[https://github.com/rocketmobile/octopus/] if this pull request isn't merged yet upon your reading.
+There was a bug with this logging customization for the recommended Rails configuration format (used above), this is fixed as of issue/pull #166. Use the [rocketmobile/octopus fork](https://github.com/rocketmobile/octopus/) if this pull request isn't merged yet upon your reading.
 
 
 ### Enabling/Disabling Followers as Slaves

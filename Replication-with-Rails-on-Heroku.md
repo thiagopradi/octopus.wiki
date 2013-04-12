@@ -2,19 +2,22 @@
 
 First, install the gem as usual (see 'Install' section in [the README](https://github.com/tchandy/octopus#readme)).
 
-If you have one or more read-only [follower databases on a Heroku deployment](https://devcenter.heroku.com/articles/heroku-postgres-follower-databases), place [this dynamic Octopus configuration](https://gist.github.com/eprothro/5374472) in `config/shards.yml` to configure your followers as Octopus slaves for replication usage.
+Next, place [this dynamic Octopus configuration](https://gist.github.com/eprothro/5374472) in `config/shards.yml`. 
 
-Mark the appropriate AR models by setting `replicated_model`: 
+This configures your [Heroku follower databases](https://devcenter.heroku.com/articles/heroku-postgres-follower-databases) as Octopus slaves for read-only replication usage.
+
+Finally, mark the appropriate AR models by using the `replicated_model` class method: 
 ```
 class StaticThing < ActiveRecord::Base
   replicated_model
 end
 ```
-This results in your followers being used for read queries, and master for write queries for that model. This is appropriate for models that won't yield unexpected behavior when read queries come from a slave that may be a few seconds behind the master they follow.
+
+This will result in your followers being used for read queries, and master for write queries for that model. This is appropriate for models that won't yield unexpected behavior when read queries come from a slave that may be a few seconds behind the master they follow.
 
 That's everything required to get started with replication reads on Heroku with Octopus. 
 
-You can read more about Octopus to learn how to use the `using` methods in controllers, models and AR relations in a more granular fashion, if needed. If you do, use the `Octopus.followers` initializer monkey-patch to ensure your code is ready for future scaling.
+You can read more about Octopus in the repo README to learn how the `using` methods allow you to use your read-only followers in a more granular fashion in controllers, models and Active Record queries, if needed. If you do, the `Octopus.followers` initializer monkey-patch can help ensure your code is ready for future horizontal DB scaling without any code changes.
 
 ## Initializer (Recommended)
 

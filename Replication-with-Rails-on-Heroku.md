@@ -2,13 +2,13 @@
 
 First, install the gem as usual (see 'Install' section in [the README](https://github.com/tchandy/octopus#readme)).
 
-If you have one or more read-only [follower databases on a Heroku deployment](https://devcenter.heroku.com/articles/heroku-postgres-follower-databases), to have each follower configured as slaves, place [this dynamic Octopus configuration](https://gist.github.com/eprothro/5374472) in `config/shards.yml`:
+If you have one or more read-only [follower databases on a Heroku deployment](https://devcenter.heroku.com/articles/heroku-postgres-follower-databases), place [this dynamic Octopus configuration](https://gist.github.com/eprothro/5374472) in `config/shards.yml` to configure your followers as Octopus slaves for replication usage.
 
 This  configuration uses the environmental variables that Heroku sets up when you create your heroku-postgresql add-on databases to automatically set up any slaves that are present. This assumes that you desire all non-primary databases to be used as read-only slaves. If you don't, see the 'More Info and Options' section below for your options.
 
 Your primary database will be configured as usual by the configuration that [Heroku injects into database.yml](https://devcenter.heroku.com/articles/ruby-support#build-behavior).
 
-How closely your followers (slaves) follow master is application specific, so the followers are not configured to automatically send all read queries to the followers by default. In Octopus lingo, we have not configured to be 'fully replicated'.
+How closely your followers (slaves) follow master is application specific, so the followers are *not* configured to automatically send all read queries to the followers by default. In Octopus lingo, this does not mark your slaves as 'fully replicated'.
 
 Mark the appropriate AR models by setting `replicated_model`: 
 ```
@@ -72,3 +72,11 @@ Array.new(2){YAML::load_file(File.open("config/database.yml"))[Rails.env]}
 Heroku's dynamic configuration for your primary database allows you too add additional configuration params as URI params on the DB URL configuration variable ([cross-reference: SO thread](http://stackoverflow.com/questions/10045302/how-to-increase-activerecord-thread-pool-size-on-heroku)). 
 
 This same method of additional params via the _URL ENV key is supported for slave configuration with the above dynamic Octopus configuration.
+
+### Full Replication
+
+If you understand the implications and what all application reads to go to your slaves, simply change `false` to `true` in the following line in `config/shards.yml`:
+
+```
+fully_replicated: false
+```

@@ -107,25 +107,6 @@ end
 
 That's everything required to get started. You can read more about Octopus to learn how to use the `using` methods in controllers, models and AR relations in a more granular fashion, if needed. If you do, read below for how to use the `Octopus.followers` monkey-patch to ensure your code is ready for future scaling, which is necessary until using_group functionality is more robust.
 
-## Logging
-
-As of 48ab4804c882e2dd1ac549a1113093d26264e1aa, Octopus integrates with Rails logging and will prepend the SQL log line with the shard/slave queried:
-
-Master: 
-```
-Person Load (0.2ms)  SELECT "people".* FROM "people"
-```
-
-Slave(s):
-```
-[Shard: slave_1]  Person Load (0.3ms)  SELECT "people".* FROM "people" 
-```
-```
-[Shard: slave_2]  Person Load (0.2ms)  SELECT "people".* FROM "people" 
-```
-
-There was a bug with this logging customization for the recommended Rails configuration format (used above), this was fixed as of issue/pull #166.
-
 ## Initializer (Recommended)
 
 Add the following to `config/initializers/octopus.rb` for:
@@ -163,24 +144,46 @@ end
 
 ## More Info and Options
 
+### Logging
+
+Octopus integrates with Rails logging and will prepend the SQL log line with the shard/slave queried:
+
+Master: 
+```
+DynamicThing Load (0.2ms)  SELECT "dynamic_things".* FROM "dynamic_things"
+```
+
+Follower(s):
+```
+[Shard: orange_follower]  StaticThing Load (0.3ms)  SELECT "static_things".* FROM "static_things" 
+```
+```
+[Shard: pink_follower]  StaticThing Load (0.2ms)  SELECT "static_things".* FROM "static_things" 
+```
+
+There was a bug with this logging customization for the recommended Rails configuration format (used above), this is fixed as of issue/pull #166. Use the (rocketmobile/octopus fork)[https://github.com/rocketmobile/octopus/] if this pull request isn't merged yet upon your reading.
+
+
 ### Enabling/Disabling Followers as Slaves
 
-If using the above configuration, you can choose the followers you want to have slave duties with environmental variables. Whitelist followers you want or blacklist the followers you don't want with  `SLAVE_ENABLED_FOLLOWERS` and/or `SLAVE_DISABLED_FOLLOWERS`. Use a comma separated list of follower colors:
+If using the above configuration, you can choose the followers you want to have slave duties with environmental variables. Whitelist followers you want or blacklist the followers you don't want with  `SLAVE_ENABLED_FOLLOWERS` and/or `SLAVE_DISABLED_FOLLOWERS`. Use a comma+space separated list of (case insensitive) follower colors:
 ```
 heroku config:add SLAVE_ENABLED_FOLLOWERS=PINK, CRIMSON
 ```
 
-Without these variables set (default), all followers will be used as slaves. This may be undesirable for you. One example of usage is when adding an additional follower to a live application, where the above ENV vars are used to ensure the new follower is excluded until it is sufficiently caught up to master for duty.
+Without these variables set (the default), all followers will be used as slaves. This may be undesirable for you. One example of usage is when adding an additional follower to a live application, where the above ENV vars are used to ensure the new follower is excluded until it is sufficiently caught up to master for duty.
 
-Note: this isn't currently written to work in development or test environments.
+Note: the blacklist config isn't currently written to work in development or test environments. The blacklist var is effectively ignored in non-Heroku environments.
 
 ### Development and Test configuration
 
-By default, 2 followers will be simulated (pointing at your development or test database) in development or test environments. This is easily changed with the following code in the configuration file:
+By default, 2 followers will be simulated (pointing at your development or test database) in development or test environments. The number of dev/test followers is easily changed with the following code in the configuration file:
 ```
 Array.new(2){YAML::load_file(File.open("config/database.yml"))[Rails.env]}
 ```
 
 ### Additional Params in DB URL
 
-Heroku's dynamic configuration for your primary database allows you too add additional configuration params as URI params on the DB URL configuration variable ([SO thread](http://stackoverflow.com/questions/10045302/how-to-increase-activerecord-thread-pool-size-on-heroku)). The same is supported for slave configuration with the above dynamic Octopus configuration.
+Heroku's dynamic configuration for your primary database allows you too add additional configuration params as URI params on the DB URL configuration variable ([cross-reference: SO thread](http://stackoverflow.com/questions/10045302/how-to-increase-activerecord-thread-pool-size-on-heroku)). 
+
+This same method of additional params via the _URL ENV key is supported for slave configuration with the above dynamic Octopus configuration.

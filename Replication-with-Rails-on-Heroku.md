@@ -2,95 +2,7 @@
 
 First, install the gem as usual (see 'Install' section in [the README](https://github.com/tchandy/octopus#readme)).
 
-If you have one or more read-only [follower databases on a Heroku deployment](https://devcenter.heroku.com/articles/heroku-postgres-follower-databases), to have each follower configured as slaves via Octopus, place the following dynamic configuration in `config/shards.yml`:
-
-```
-<%
-require 'cgi'
-require 'uri'
-
-def attribute(name, value, force_string = false)
-  if value
-    value_string =
-      if force_string
-        '"' + value + '"'
-      else
-        value
-      end
-    "#{name}: #{value_string}"
-  else
-    ""
-  end
-end
-
-configs = case Rails.env
-when 'development', 'test'
-  # use dev and test DB as feaux 'follower'
-  Array.new(2){YAML::load_file(File.open("config/database.yml"))[Rails.env]}
-else
-  # staging, production, etc with Heroku config vars for follower DBs
-  master_url = ENV['DATABASE_URL']
-  slave_keys = ENV.keys.select{|k| k =~ /HEROKU_POSTGRESQL_.*_URL/}
-  slave_keys.delete_if{ |k| ENV[k] == master_url }
-
-  slave_keys.map do |env_key|
-    config = {}
-    begin
-      uri = URI.parse(ENV["#{env_key}"])
-    rescue URI::InvalidURIError
-      raise "Invalid DATABASE_URL"
-    end
-
-    raise "No RACK_ENV or RAILS_ENV found" unless ENV["RAILS_ENV"] || ENV["RACK_ENV"]
-    config['color'] = env_key.match(/HEROKU_POSTGRESQL_(.*)_URL/)[1].downcase
-    config['adapter'] = uri.scheme
-    config['adapter'] = "postgresql" if config['adapter'] == "postgres"
-
-    config['database'] = (uri.path || "").split("/")[1]
-
-    config['username'] = uri.user
-    config['password'] = uri.password
-
-    config['host'] = uri.host
-    config['port'] = uri.port
-
-    config['params'] = CGI.parse(uri.query || "")
-    config
-  end
-end
-
-whitelist = ENV['SLAVE_ENABLED_FOLLOWERS'].downcase.split(', ') rescue nil
-blacklist = ENV['SLAVE_DISABLED_FOLLOWERS'].downcase.split(', ') rescue nil
-
-configs.delete_if do |c|
-  ( whitelist && !c['color'].in?(whitelist) ) || ( blacklist && c['color'].in?(blacklist) )
-end
-%>
-octopus:
-  replicated: true
-  fully_replicated: false
-  environments:
-  <% if configs.present? %>
-    <%= "- #{ENV["RAILS_ENV"] || ENV["RACK_ENV"] || Rails.env}" %>
-  <%= ENV["RAILS_ENV"] || ENV["RACK_ENV"] || Rails.env %>:
-    followers:
-      <% configs.each_with_index do |c, i| %>
-      <%= c.has_key?('color') ? "#{c['color']}_follower" : "follower_#{i + 1}" %>:
-        <%= attribute "adapter",  c['adapter'] %>
-        <%= attribute "database", c['database'] %>
-        <%= attribute "username", c['username'] %>
-        <%= attribute "password", c['password'], true %>
-        <%= attribute "host",     c['host'] %>
-        <%= attribute "port",     c['port'] %>
-        <% (c['params'] || {}).each do |key, value| %>
-        <%= key %>: <%= value.first %>
-        <% end %>
-
-      <% end %>
-  <% else %>
-    - none
-  <% end %>
-```
+If you have one or more read-only [follower databases on a Heroku deployment](https://devcenter.heroku.com/articles/heroku-postgres-follower-databases), to have each follower configured as slaves, place [this dynamic Octopus configuration](https://gist.github.com/eprothro/5374472) in `config/shards.yml`:
 
 This  configuration uses the environmental variables that Heroku sets up when you create your heroku-postgresql add-on databases to automatically set up any slaves that are present. This assumes that you desire all non-primary databases to be used as read-only slaves. If you don't, see the 'More Info and Options' section below for your options.
 
@@ -110,38 +22,10 @@ That's everything required to get started. You can read more about Octopus to le
 
 ## Initializer (Recommended)
 
-Add the following to `config/initializers/octopus.rb` for:
+Place [this initializer code](https://gist.github.com/eprothro/5374500) in `config/initializers/octopus.rb` for:
   * Convenient logging of the slaves configured at app initialization
   * Use of `Octopus.followers` to retrieve configured followers
     * Example: `StaticThing.using(Octopus.followers).all`
-
-```
-module Octopus
-  def self.shards_in(group=nil)
-    config[Rails.env][group.to_s].keys
-  end
-  def self.followers
-    shards_in(:followers)
-  end
-  class << self
-    alias_method :followers_in, :shards_in
-    alias_method :slaves_in, :shards_in
-  end
-end
-if Octopus.enabled?
-  count = case (Octopus.config[Rails.env].values[0].values[0] rescue nil)
-  when Hash
-    Octopus.config[Rails.env].map{|group, configs| configs.count}.sum rescue 0
-  else
-    Octopus.config[Rails.env].keys.count rescue 0
-  end
-
-  puts "=> #{count} #{'database'.pluralize(count)} enabled as read-only #{'slave'.pluralize(count)}"
-  if Octopus.followers.count == count
-    Octopus.followers.each{ |f| puts "  * #{f.split('_')[0].upcase} #{f.split('_')[1]}" }
-  end
-end
-```
 
 ## More Info and Options
 

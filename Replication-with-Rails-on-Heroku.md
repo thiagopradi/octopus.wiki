@@ -13,7 +13,7 @@ end
 
 This will result in your followers being used for read queries, and master for write queries for that model. This is appropriate for models that won't yield unexpected behavior when read queries come from a slave that may be a few seconds behind the master they follow.
 
-**That's it.**
+**That's it.** You're now using horizontal scaling with follower databases to increase your application performance.
 
 You can read more about Octopus in the repo README to learn how the `using` methods allow you to use your read-only followers in a more granular fashion in controllers, models and Active Record queries, if needed. Use the `using` methods with the `Octopus.followers` initializer monkey-patch to ensure your code is ready for future horizontal DB scaling without any code changes.
 

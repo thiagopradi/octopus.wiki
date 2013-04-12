@@ -1,6 +1,6 @@
 ## Required Configuration
 
-First, install the gem as usual (see 'Install' section in [the README](https://github.com/tchandy/octopus#readme)).
+First, install the gem per instructions in the 'Install' section in [the README](https://github.com/tchandy/octopus#readme).
 
 Next, place [this dynamic Octopus configuration](https://gist.github.com/eprothro/5374472) in `config/shards.yml`. 
 

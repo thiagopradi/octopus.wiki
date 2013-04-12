@@ -15,7 +15,7 @@ This will result in your followers being used for read queries, and master for w
 
 **That's it.** You're now using horizontal scaling with follower databases to increase your application performance.
 
-You can read more about Octopus in the repo README to learn how the `using` methods allow you to use your read-only followers in a more granular fashion in controllers, models and Active Record queries, if needed. Use the `using` methods with the `Octopus.followers` initializer monkey-patch to ensure your code is ready for future horizontal DB scaling without any code changes.
+You can read more about Octopus in the repo README to learn how the `using` methods allow you to use your read-only followers in a more granular fashion in controllers, models and Active Record queries, if needed. Use the `using` methods with the `Octopus.followers` initializer monkey-patch to ensure your code is ready for future horizontal database scaling without any code changes.
 
 ## Initializer (Recommended)
 

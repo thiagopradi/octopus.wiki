@@ -89,11 +89,11 @@ Array.new(2){YAML::load_file(File.open("config/database.yml"))[Rails.env]}
 
 Heroku's dynamic configuration for your primary database allows you too add additional configuration params as URI params on the DB URL configuration variable ([cross-reference: SO thread](http://stackoverflow.com/questions/10045302/how-to-increase-activerecord-thread-pool-size-on-heroku)). 
 
-This same method of additional params via the _URL ENV key is supported for slave configuration with the above dynamic Octopus configuration.
+This same method of adding params via the (SLAVE_DATABASE)_URL ENV key is supported for slaves when using this dynamic Octopus configuration.
 
 ### Full Replication
 
-If you understand the implications and what all application reads to go to your slaves, simply change `false` to `true` in the following line in `config/shards.yml`:
+If you understand the implications and want all application reads to go to your slaves, simply change `false` to `true` in the following line in `config/shards.yml`:
 
 ```
 fully_replicated: false

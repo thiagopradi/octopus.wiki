@@ -39,11 +39,13 @@ Place [this initializer code](https://gist.github.com/eprothro/5374500) in `conf
 
 ## More Information and Options
 
-This  configuration uses the environmental variables that Heroku sets up when you create your heroku-postgresql add-on databases to automatically set up any slaves that are present. This assumes that you desire all non-primary databases to be used as read-only slaves. If you don't, see the 'More Information and Options' section below for your options.
+This  configuration uses the environmental variables that Heroku sets up when you create your heroku-postgresql add-on databases to automatically set up any slaves that are present. This assumes that you desire all non-primary databases to be used as read-only slaves. If you only want certain followers to be used, see the 'Enabling/Disabling Followers as Slaves' section below.
 
 Your primary database will still be configured as usual by the configuration that [Heroku injects into database.yml](https://devcenter.heroku.com/articles/ruby-support#build-behavior).
 
-How closely your followers (slaves) follow master is application specific. As such, this recommended configuration does *not* configure your application to automatically send all read queries to your followers by default. In Octopus lingo, your slaves will not be marked as 'fully replicated' with this configuration, and you a required to set the appropriate models with `replicated_model` to have queries sent to your followers. See 'Full Replication' below if this isn't desired for your application.
+How closely your followers (slaves) follow master is application specific. As such, this recommended configuration does *not* configure your application to automatically send all read queries to your followers by default. 
+
+In Octopus lingo, your slaves will not be marked as 'fully replicated' with this configuration, and you are required to set the appropriate models with `replicated_model`, or explicitly call the `using` methods to have queries sent to your followers. See 'Full Replication' below if this isn't desired for your application.
 
 ### Logging
 

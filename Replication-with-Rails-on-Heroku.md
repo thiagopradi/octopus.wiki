@@ -49,7 +49,7 @@ In Octopus lingo, your slaves will not be marked as 'fully replicated' with this
 
 ### Logging
 
-Octopus integrates with Rails logging and will prepend the SQL log line with the shard/slave queried:
+Octopus integrates with Rails logging and will prepend debug SQL log lines with the follower that was queried:
 
 Master: 
 ```
@@ -64,8 +64,7 @@ Follower(s):
 [Shard: pink_follower]  StaticThing Load (0.2ms)  SELECT "static_things".* FROM "static_things" 
 ```
 
-There was a bug with this logging customization for the recommended Rails configuration format (used above), this is fixed as of issue/pull #166. Use the [rocketmobile/octopus fork](https://github.com/rocketmobile/octopus/) if this pull request isn't merged yet upon your reading.
-
+_Note:_ There was a bug with this logging customization for the Rails configuration format recommended; this is fixed as of issue/pull #166. Use the [rocketmobile/octopus fork](https://github.com/rocketmobile/octopus/) if this pull request isn't merged yet upon your reading.
 
 ### Enabling/Disabling Followers as Slaves
 

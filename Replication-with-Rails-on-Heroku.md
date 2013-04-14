@@ -64,8 +64,6 @@ Follower(s):
 [Shard: pink_follower]  StaticThing Load (0.2ms)  SELECT "static_things".* FROM "static_things" 
 ```
 
-_Note:_ There was a bug with this logging customization for the Rails configuration format recommended; this is fixed as of issue/pull #166. Use the [rocketmobile/octopus fork](https://github.com/rocketmobile/octopus/) if this pull request isn't merged yet upon your reading.
-
 ### Enabling/Disabling Followers as Slaves
 
 If using the above configuration, you can choose the followers you want to have slave duties with environmental variables. Whitelist followers you want or blacklist the followers you don't want with  `SLAVE_ENABLED_FOLLOWERS` and/or `SLAVE_DISABLED_FOLLOWERS`. Use a comma+space separated list of (case insensitive) follower colors:

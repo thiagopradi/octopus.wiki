@@ -60,8 +60,8 @@ begin
   end
 
  Octopus.setup do |config|
-    config.shards = shards
     config.environments = [:production, :staging]
+    config.shards = shards
   end
 
 rescue ActiveRecord::StatementInvalid => e

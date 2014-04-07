@@ -25,8 +25,7 @@ octopus:
 </pre>
 
 <h2> Partial Replication </h2>
-
-If the application isn't fully replicated, you need to specify on your config file, and also in your models what will be replicated:
+If the application isn't fully replicated, you will need to specify <code>fully_replicated</code> as <code>false</code> in your config files and then call <code>replicated_model()</code> inside of your model:
 
 <h4> Config File </h4>
 <pre>

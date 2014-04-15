@@ -3,28 +3,28 @@
 
 <h2> Code Examples: </h2>
 <p> Sending a query to a specific shard: </p>
-<pre>
-#This will create a new user in "canada" shard
+```ruby
+# This will create a new user in "canada" shard
 User.using(:canada).create!(:name => 'oi')
-</pre>
+```
 
 <p> The Api also allows dynamically change the shard: </p>
-<pre>
-#This will create a new user in "canada" shard
+```ruby
+# This will create a new user in "canada" shard
 User.using(:canada).using(:master).using(:canada).create!(:name => 'oi')
-</pre>
+```
 
 <p> You could also pass a block to #using method, and #using method will send all queries inside the block to a specific shard: </p>
-<pre>
-#This will create a new user and a new client in "canada" shard
+```ruby
+# This will create a new user and a new client in "canada" shard
 Octopus.using(:canada) do
-    User.create(:name => "User")
-    Client.create(:name => "Client")
+  User.create(:name => "User")
+  Client.create(:name => "Client")
 end
-</pre>
+```
 
 <p> the using method is also available for User instances: </p>
-<pre>
+```ruby
 class User < ActiveRecord::Base
   def awesome_queries
     Octopus.using(:canada) do
@@ -37,10 +37,10 @@ end
 # This will create a new user and a new dog in the canada shard:
 u = User.new
 u.awesome_queries()
-</pre>
+```
 
 <p> The shard could also be specify in the ActionController or Any subclass. All resquests from that controller will be executed in the selected shard. </p>
-<pre>
+```ruby
 class ApplicationController < ActionController::Base
   around_filter :select_shard      
 
@@ -48,18 +48,18 @@ class ApplicationController < ActionController::Base
     Octopus.using(current_user.country, &block)
   end
 end
-</pre>
+```
 
 
 <p>If you need dynamic shards using shards configuration saved in database, you can create a initializer containing something as this example:</p>
-<pre>
+```ruby
 begin
   shards = {:my_shards => {}}
   Shard.find(:all).each do |shard|
     shards[:my_shards][shard.database] = {:host => shard.host, :adapter => shard.adapter, :database => shard.database, :username => shard.username, :password => shard.password, :port => shard.port}
   end
 
- Octopus.setup do |config|
+  Octopus.setup do |config|
     config.environments = [:production, :staging]
     config.shards = shards
   end
@@ -67,5 +67,5 @@ begin
 rescue ActiveRecord::StatementInvalid => e
   puts e
 end
-</pre>
+```
 <p>Now you can use all shards saved in your database, without declare one by one in shards.yml, and you have a group named 'my_shards' can be used in migrations</p>

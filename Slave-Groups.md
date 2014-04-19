@@ -2,9 +2,9 @@ A slave group is a group of slaves to which queries are distributed.
 In other words, all the slaves in the same slave group are load-balanced.
 Octopus does not load-balance between slaves across multiple slave groups.
 
-Octopus picks slaves in a slave group using a round robin algorithm same as the (Multiple Slaves)[https://github.com/tchandy/octopus/wiki/Replication#-multiples-slaves-] scenario which does not utilize slave groups.
+Octopus picks slaves in a slave group using a round robin algorithm same as the [Multiple Slaves](https://github.com/tchandy/octopus/wiki/Replication#-multiples-slaves-) scenario which does not utilize slave groups.
 
-Slaves groups can be used concurrently with (Sharding)[http://wiki.github.com/tchandy/octopus/sharding].
+Slaves groups can be used concurrently with [Sharding](http://wiki.github.com/tchandy/octopus/sharding).
 
 ## Use Case
 

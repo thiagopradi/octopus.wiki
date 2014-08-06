@@ -100,7 +100,7 @@ fully_replicated: false
 
 ### Caveats
 
-#### SQL Caching (As of Version 0.7.0, Octopus provides SQL caching https://github.com/tchandy/octopus/issues/81))
+#### SQL Caching (As of Version 0.7.0, Octopus provides SQL caching [issue 81] (https://github.com/tchandy/octopus/issues/81))
 ActiveRecord Query Caching currently does not work with Octopus (see [open issue](https://github.com/tchandy/octopus/issues/81)). This means that if N duplicate ActiveRecord queries are sent to slaves during the same request, this will result in N queries to your database. By default, ActiveRecord returns duplicated queries made during the same request from a cache.
 
 If your application heavily utilizes this caching behavior (search your logs for `CACHE (0.0ms)`), you could be unknowingly hurting your performance by switching to replication reads with Octopus. To work around this issue, identify the source of critical duplicated queries and avoid them with additional application code.

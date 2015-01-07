@@ -39,7 +39,7 @@ u = User.new
 u.awesome_queries()
 ```
 
-<p> The shard could also be specify in the ActionController or Any subclass. All resquests from that controller will be executed in the selected shard. </p>
+<p> The shard could also be specify in the ActionController or Any subclass. All requests from that controller will be executed in the selected shard. </p>
 ```ruby
 class ApplicationController < ActionController::Base
   around_filter :select_shard      

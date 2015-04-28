@@ -92,7 +92,7 @@ octopus:
       database: octopus_shard5
 </pre>
 
-<p> If Octopus finds the directive replicated: true, it will assume all shards as slaves, and the database specified in database.yml as master database. In a normal setup, octopus will just use replication for models that are marked as 'replicated_model'. So, if you want to send all writes queries will be sent to master, and all reads queries to slaves, you need to enable with the following line:</p>
+<p> If Octopus finds the directive replicated: true, it will assume all shards as slaves, and the database specified in database.yml as master database. In a normal setup, octopus will just use replication for models that are marked as 'replicated_model'. So, if you want to send all write queries to master, and all reads queries to slaves, you need to enable with the following line:</p>
 
 <pre>  fully_replicated: true </pre>
 

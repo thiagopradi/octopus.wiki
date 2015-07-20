@@ -5,6 +5,8 @@ Octopus allows the user to set shards using ruby code. Here is a example of a in
 <pre>
 Octopus.setup do |config|
   config.environments = [:production, :staging]
+  config.config.merge!(replicated: true, fully_replicated: true) #replication when using dynamic configuration
   config.shards = {:crazy_shard => {:adapter => "mysql", :database => "octopus_shard5", :username => "root", :password => ""}}
+
 end
  </pre>

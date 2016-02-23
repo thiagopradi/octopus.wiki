@@ -1,4 +1,3 @@
-<h1> Ideas </h1>
 <p> Octopus works using the <a href="http://en.wikipedia.org/wiki/Proxy_pattern"> Proxy Pattern </a>. Basically, Octopus build a proxy between ActiveRecord and Database Connection. The proxy object handles the way of executing queries, when send to multiple shards, or send to master when the database is replicated. Default behaviours are: </p>
 * Replication: Writes queries are sent to master, and reads queries are sent to slaves.
 * Sharding: Writes/Reads queries are sent to master, unless you specified a shard to send the query.

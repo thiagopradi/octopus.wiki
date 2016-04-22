@@ -2,6 +2,7 @@ To Use octopus inside rails:
 
 
 ## Rails 2.x
+Currently, Octopus doesn't support Rails 2. If you need support for rails 2, please use the version 0.5.0.
 
 Install  the octopus gem:
 
@@ -22,7 +23,3 @@ Runs a bundle install:
     bundle install
 
 Octopus is working! now you could start using it, by creating a shards.yml file, see this <a href='http://wiki.github.com/tchandy/octopus/config-file'> page</a>.
-
-To use Rails 3.2.x, please use the master branch:
-
-    gem 'ar-octopus', :git => "git://github.com/tchandy/octopus.git", :require => "octopus"

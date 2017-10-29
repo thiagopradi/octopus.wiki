@@ -32,7 +32,7 @@ octopus:
 If the application isn't fully replicated, you will need to specify <code>fully_replicated</code> as <code>false</code> in your config file and then call <code>replicated_model()</code> inside of the models you want replicated:
 
 <h4> Config File </h4>
-<pre>
+```yaml
 octopus:
   replicated: true
   fully_replicated: false
@@ -59,16 +59,16 @@ octopus:
       host: 88.48.81.71
       adapter: mysql
       database: octopus_shard5
-</pre>
+```
 
 <h4> Class Syntax </h4>
 
-<pre>
+```ruby
 #This class is replicated, writes to master and reads to slave.
 class Cat < ActiveRecord::Base
   replicated_model()
 end
-</pre> 
+```ruby
 
 <h2> Multiples Slaves </h2>
 Octopus supports multiples slaves. Octopus will pick one shard using a round robin algorithm. 
@@ -76,7 +76,7 @@ Octopus supports multiples slaves. Octopus will pick one shard using a round rob
 <h2>Queries to specific shards </h2>
 Also, if you want to send some queries to a specific slave or to a master, you could use normal sharding feature, examples:
 
-<pre>
+```ruby
 #sends the query to master
 User.using(:master).count
 
@@ -86,4 +86,4 @@ User.using(:slave_1).count
 Octopus.using(:slave_1) do 
   User.count
 end
-</pre>
+```

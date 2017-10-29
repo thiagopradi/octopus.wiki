@@ -9,19 +9,23 @@ octopus:
 
   staging:
     slave1:
+      host: 194.32.45.61
+      adapter: mysql
       database: octopus_shard2
-      <<: *mysql
     slave2:
+      host: 194.32.45.63
+      adapter: mysql
       database: octopus_shard3
-      <<: *mysql
-
+     
   production:
     slave3:
+      host: 88.48.81.71
+      adapter: mysql
       database: octopus_shard4
-      <<: *mysql
     slave4:
+      host: 88.48.81.72
+      adapter: mysql
       database: octopus_shard5
-      <<: *mysql
 </pre>
 
 <h2> Partial Replication </h2>
@@ -38,22 +42,27 @@ octopus:
 
   staging:
     slave1:
+      host: 194.32.45.61
+      adapter: mysql
       database: octopus_shard2
-      <<: *mysql
     slave2:
+      host: 194.32.45.63
+      adapter: mysql
       database: octopus_shard3
-      <<: *mysql
 
   production:
     slave3:
+      host: 88.48.81.71
+      adapter: mysql
       database: octopus_shard4
-      <<: *mysql
     slave4:
+      host: 88.48.81.71
+      adapter: mysql
       database: octopus_shard5
-      <<: *mysql
 </pre>
 
 <h4> Class Syntax </h4>
+
 <pre>
 #This class is replicated, writes to master and reads to slave.
 class Cat < ActiveRecord::Base
@@ -66,6 +75,7 @@ Octopus supports multiples slaves. Octopus will pick one shard using a round rob
 
 <h2>Queries to specific shards </h2>
 Also, if you want to send some queries to a specific slave or to a master, you could use normal sharding feature, examples:
+
 <pre>
 #sends the query to master
 User.using(:master).count

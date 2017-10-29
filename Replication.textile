@@ -68,7 +68,7 @@ octopus:
 class Cat < ActiveRecord::Base
   replicated_model()
 end
-```ruby
+```
 
 <h2> Multiples Slaves </h2>
 Octopus supports multiples slaves. Octopus will pick one shard using a round robin algorithm. 
